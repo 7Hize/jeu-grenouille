@@ -372,7 +372,7 @@ function dossierFinal(scene) {
   const b = Jeu.bilan(), a = b.appreciation, A = CONTENU.atelier;
   const niveau = p => p >= 75 ? "Acquise" : p >= 50 ? "En progrès" : "À travailler";
   scene.innerHTML = `<div class="dossier"><div><p class="compte">${A.projet}, laboratoire de ${A.village}</p><h1>Dossier médical</h1>
-      <p>Élève : <strong>${echapper(Jeu.etat.nom)}</strong><br>Sujet étudié : ${A.grenouille}, grenouille de tissu<br>Date : ${new Date().toLocaleDateString("fr-FR", { dateStyle: "long" })}</p>
+      <p>Élève : <strong>${echapper(Jeu.etat.nom)}</strong><br>Sujet étudié : ${A.grenouille}, spécimen recousu<br>Date : ${new Date().toLocaleDateString("fr-FR", { dateStyle: "long" })}</p>
       <div class="verdict"><b>${b.pct} %</b><p><strong>${a.titre}</strong>${a.detail}</p></div>
       <dl class="releve"><div><dt>Temps</dt><dd>${b.temps}</dd></div><div><dt>Points</dt><dd>${b.points} / ${b.max}</dd></div><div><dt>Réussies</dt><dd>${b.reussites}</dd></div><div><dt>Erreurs</dt><dd>${b.erreurs}</dd></div></dl>
       <h2>Compétences</h2><ul class="bilan">${b.parCompetence.map(c => `<li><span>${c.nom}</span><span class="jauge"><i style="width:${c.pct}%"></i></span><strong>${niveau(c.pct)}</strong></li>`).join("")}</ul></div>
@@ -380,7 +380,10 @@ function dossierFinal(scene) {
       <svg class="tampon" viewBox="0 0 200 200" role="img" aria-label="Tampon officiel de ${A.village}"><g fill="none" stroke="currentColor"><circle cx="100" cy="100" r="92" stroke-width="8"/><circle cx="100" cy="100" r="79" stroke-width="3"/></g><g fill="currentColor" text-anchor="middle" class="titre-svg"><text x="100" y="118" font-size="72">${a.sceau}</text><text x="100" y="52" font-size="22">${A.villageKanji}</text><text x="100" y="156" font-size="19">Examen visé</text></g></svg>
       <p class="mot">« ${a.mot} »<br>${A.professeur}</p>
       <h2>À revoir</h2>${b.aRevoir.length ? `<ul class="revoir">${b.aRevoir.slice(0, 6).map(x => `<li>${x}</li>`).join("")}</ul>${b.aRevoir.length > 6 ? `<p class="compte">et ${b.aRevoir.length - 6} autres points</p>` : ""}` : "<p>Rien à signaler.</p>"}
+      <p class="compte" id="registreNote"></p>
       <div class="actions" style="margin-top:12px"><button type="button" class="principal" id="bEncore">Recommencer l'expérience</button><button type="button" class="secondaire" id="bImprimer">Imprimer le dossier</button></div></div></div>`;
+  Registre.enregistrer({ nom: Jeu.etat.nom, pct: b.pct, points: b.points, max: b.max, temps: b.temps, erreurs: b.erreurs, appreciation: a.titre })
+    .then(ok => { const n = $("#registreNote"); if (n && ok) n.textContent = "Ce dossier a été versé au registre du maître de l'atelier (nom et résultat)."; });
   $("#couture").innerHTML = `<g class="sutures"><path d="M376 566L424 538L376 510L424 482L376 454L424 426L376 398L424 370L376 342L424 314"/></g>`;
   Jeu.dire(a.mot, b.pct >= 50 ? "content" : "severe"); Jeu.apres(1350, () => Jeu.bruit("tampon"));
   $("#bEncore").addEventListener("click", Jeu.recommencer); $("#bImprimer").addEventListener("click", () => print());
@@ -388,3 +391,4 @@ function dossierFinal(scene) {
 
 const ETAPES = [etapeAccueil, etapeMateriel, etapeObservation, etapeDissection, etapeOrganes, etapeEvaluation, dossierFinal];
 Jeu.initialiser();
+Registre.brancher();

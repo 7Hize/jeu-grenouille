@@ -7,6 +7,44 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const melanger = t => { const a = [...t]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const echapper = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+/* =====================================================================
+   REGISTRE : les résultats des élèves, gardés par la page Claude de
+   l'atelier. Chacun écrit sa propre fiche ; seul le maître les lit toutes.
+   Hors de cette page (fichier, GitHub Pages), rien n'est envoyé.
+   ===================================================================== */
+const Registre = (() => {
+  let db = null, uid = null;
+  const pret = (async () => {
+    for (let i = 0; i < 40 && !window.claude?.use; i++) await new Promise(r => setTimeout(r, 250));
+    if (!window.claude?.use) return;
+    try { db = await claude.use("db"); const u = await claude.use("user"); uid = u ? await u.id() : null; } catch { db = null; }
+  })();
+  async function enregistrer(r) {
+    await pret; if (!db || !uid) return false;
+    try { await db.doc("resultats/" + uid).set({ ...r, nom: String(r.nom).slice(0, 40), quand: new Date().toISOString() }); return true; } catch { return false; }
+  }
+  async function lire() {
+    await pret; if (!db) return null;
+    try { const s = await db.collection("resultats").orderBy("quand", "desc").limit(300).get(); return s.docs.map(d => d.data()); } catch { return null; }
+  }
+  /* Le bouton « Registre » n'apparaît que pour qui peut tout lire (le maître). */
+  async function brancher() {
+    const liste = await lire(); if (!liste) return;
+    const b = document.createElement("button"); b.type = "button"; b.id = "bRegistre"; b.textContent = "Registre";
+    $(".reglages").prepend(b);
+    b.addEventListener("click", async () => {
+      Jeu.bruit("clic"); const l = await lire() || [];
+      const ligne = r => `<tr><td>${echapper(r.nom)}</td><td>${Number(r.pct) || 0} %</td><td>${echapper(r.appreciation || "")}</td><td>${echapper(r.temps || "")}</td><td>${Number(r.erreurs) || 0}</td><td>${r.quand ? new Date(r.quand).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }) : ""}</td></tr>`;
+      const moy = l.length ? Math.round(l.reduce((s, r) => s + (Number(r.pct) || 0), 0) / l.length) : 0;
+      Jeu.rouleau({ titre: "Registre de l'atelier", kanji: "録", large: true,
+        html: l.length ? `<p class="p-resume"><b class="rouge">${l.length}</b> dossier${l.length > 1 ? "s" : ""} versé${l.length > 1 ? "s" : ""} · moyenne <b class="rouge">${moy} %</b></p><div class="p-table"><table><thead><tr><th>Élève</th><th>Résultat</th><th>Appréciation</th><th>Durée</th><th>Erreurs</th><th>Versé le</th></tr></thead><tbody>${l.map(ligne).join("")}</tbody></table></div>`
+          : `<p class="p-resume">Aucun dossier n'a encore été versé au registre.</p>`,
+        note: l.length ? "Chaque élève n'a qu'une fiche : la plus récente remplace l'ancienne." : "" });
+    });
+  }
+  return { enregistrer, lire, brancher };
+})();
+
 const Jeu = (() => {
   const CLE = "fil-et-aiguilles-partie";
   const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -158,13 +196,13 @@ const Jeu = (() => {
 
   /* ------------------------------------------------ Le rouleau d'explication
      Se déroule, l'encre se trace, puis le sceau s'imprime. Un clic passe l'animation. */
-  function rouleau({ titre, kanji = "", dessin = "", colonnes = [], note = "", fermer = "Refermer le rouleau" }) {
+  function rouleau({ titre, kanji = "", dessin = "", colonnes = [], note = "", html = "", large = false, fermer = "Refermer le rouleau" }) {
     $("#parchemin")?.remove(); bruit("papier");
-    const r = document.createElement("div"); r.id = "parchemin"; r.className = "parchemin-voile";
+    const r = document.createElement("div"); r.id = "parchemin"; r.className = "parchemin-voile" + (large ? " large" : "");
     r.innerHTML = `<div class="parchemin" role="dialog" aria-label="${echapper(titre)}"><div class="p-roule" aria-hidden="true"></div>
-      <div class="p-feuille"><div class="p-planche">${dessin}</div>
+      <div class="p-feuille">${dessin ? `<div class="p-planche">${dessin}</div>` : ""}
         <div class="p-texte"><div class="p-cadre"><h2 class="p-titre">${titre}${kanji ? `<span class="p-kanji" aria-hidden="true">${kanji}</span>` : ""}</h2>
-          <div class="p-colonnes">${colonnes.map(([t, x]) => `<section><h3>${t}</h3><p>${x}</p></section>`).join("")}</div>
+          ${html || `<div class="p-colonnes">${colonnes.map(([t, x]) => `<section><h3>${t}</h3><p>${x}</p></section>`).join("")}</div>`}
           ${note ? `<p class="p-note">${note}<span>— Ja Sôken</span></p>` : ""}</div>
           <button type="button" class="p-fermer">${fermer}</button></div></div>
       <div class="p-sceau" aria-hidden="true">検</div><div class="p-corde" aria-hidden="true"></div></div>`;

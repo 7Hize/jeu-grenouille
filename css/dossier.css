@@ -227,3 +227,13 @@ dialog h2{font:400 26px var(--titre)!important}
 .p-planche{display:flex;flex-direction:column;justify-content:center;min-height:100%}
 .p-planche svg{min-height:300px}
 .p-planche::after{content:"解剖図　第七号";display:block;margin-top:10px;font:400 15px var(--k);color:#5a3a20;opacity:.7;letter-spacing:.2em}
+
+/* registre */
+.parchemin-voile.large .p-feuille{grid-template-columns:1fr}
+.p-resume{font:18px var(--texte);margin-bottom:12px}
+.p-table{max-height:52vh;overflow:auto}
+.p-table table{width:100%;border-collapse:collapse;font:16px var(--texte);color:#1a120a}
+.p-table th{font:600 12px var(--texte);letter-spacing:.12em;text-transform:uppercase;text-align:left;padding:6px 10px;border-bottom:2px solid #2a1a0e}
+.p-table td{padding:7px 10px;border-bottom:1px solid #2a1a0e33}
+.p-table td:first-child{font-family:var(--manuscrit);font-size:21px}
+#bRegistre{background:#5a140e!important;color:#e8dab4!important}
