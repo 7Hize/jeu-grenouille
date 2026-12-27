@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIL & AIGUILLES : l'Atelier de dissection</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/jeu.css">
+</head>
+<body>
+<header class="entete">
+  <div class="marque"><span id="embleme"></span><div><strong id="nomProjet"></strong><small id="nomAtelier"></small></div></div>
+  <div class="fil" id="fil" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="fil-trace"></div><div class="fil-cousu"></div><div class="fil-aiguille"></div>
+  </div>
+  <dl class="mesures">
+    <div><dt>Temps</dt><dd id="mTemps">00:00</dd></div>
+    <div><dt>Points</dt><dd id="mPoints">0</dd></div>
+    <div><dt>Réussies</dt><dd id="mReussites">0</dd></div>
+    <div><dt>Erreurs</dt><dd id="mErreurs">0</dd></div>
+  </dl>
+  <div class="reglages">
+    <button id="bSon" type="button" aria-pressed="true">Son activé</button>
+    <button id="bRecommencer" type="button">Recommencer</button>
+  </div>
+</header>
+
+<main class="rouleau" id="rouleau">
+  <div class="tige gauche" aria-hidden="true"></div>
+  <div class="papier" id="papier">
+    <ol class="etapes" id="listeEtapes" aria-label="Étapes de l'atelier"></ol>
+    <section class="scene" id="scene" tabindex="-1"><p style="color:#f8f2e4;font-size:20px">Le jeu n'a pas démarré : cet aperçu bloque les scripts. Ouvrez index.html dans Chrome, Edge ou Firefox, avec ses dossiers css, js et polices à côté.</p></section>
+  </div>
+  <div class="tige droite" aria-hidden="true"></div>
+  <div class="intertitre" id="intertitre" aria-hidden="true"></div>
+</main>
+
+<footer class="prof" id="prof" data-humeur="neutre">
+  <div class="portrait" id="portrait"></div>
+  <div class="bulle"><p class="prof-nom" id="profNom"></p><p id="profTexte" aria-hidden="true"></p><p id="profVoix" class="invisible" aria-live="polite"></p></div>
+  <button id="bIndice" type="button" disabled title="Un indice réduit les points de la tâche en cours, sans compter d'erreur">Demander un indice</button>
+</footer>
+
+<div id="curseur" aria-hidden="true"></div>
+<dialog id="confirmation">
+  <h2>Recommencer l'expérience ?</h2>
+  <p>Vos points, votre temps et votre progression seront effacés.</p>
+  <div class="actions"><button type="button" id="cNon">Continuer la partie</button><button type="button" id="cOui" class="principal">Tout recommencer</button></div>
+</dialog>
+<noscript>Ce jeu a besoin de JavaScript pour fonctionner.</noscript>
+
+<script src="js/contenu.js"></script>
+<script src="js/illustrations.js"></script>
+<script src="js/moteur.js"></script>
+<script src="js/etapes.js"></script>
+</body>
+</html>

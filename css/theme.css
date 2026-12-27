@@ -1,0 +1,26 @@
+/* COULEURS ET POLICES : modifiez ces valeurs pour changer l'ambiance du jeu. */
+@font-face {
+  font-family: "Reggae One";
+  src: url("../polices/ReggaeOne-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+:root {
+  --noir: #14111b;
+  --anthracite: #24202e;
+  --anthracite-clair: #3a3448;
+  --washi: #ece2cd;
+  --washi-clair: #f8f2e4;
+  --washi-ombre: #cdbd9f;
+  --encre: #251d30;
+  --encre-douce: #5a4d63;
+  --violet: #5f4189;
+  --violet-clair: #b79be0;
+  --rouge: #a52a26;
+  --rouge-clair: #ef9a8d;
+  --laiton: #c79a4b;
+  --vert: #35664f;
+
+  --titre: "Reggae One", "Yu Mincho", serif;
+  --texte: "Segoe UI", "Yu Gothic UI", "Hiragino Sans", system-ui, sans-serif;
+  --manuscrit: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+}
