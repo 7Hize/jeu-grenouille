@@ -243,6 +243,12 @@ body{background:#a8d8f2!important}
 .vue-fond .salle .rideau{display:none}
 .vue-photo{position:absolute;inset:-12px;background:url("../assets/fond.jpg") center/cover;filter:blur(2.5px)}
 .vue>*:not(.vue-fond){z-index:1}
-.vue>.etabli{position:relative;background:linear-gradient(180deg,#0000 0 30%,#6b3d1cd9 30%,#5a3216e6);border:0!important;box-shadow:none}
+.vue>.etabli{position:relative;background:none!important;border:0!important;box-shadow:none!important;padding:26px!important;gap:18px!important}
+.etabli .outil{background:linear-gradient(170deg,#4a2d18e6,#2c1a0ee6)!important;border-radius:14px!important;box-shadow:inset 0 0 0 2px #8a5a2e,inset 0 0 0 4px #2b1a0c,0 10px 20px -6px #000a!important;backdrop-filter:blur(3px)}
+.etabli .outil:hover{background:linear-gradient(170deg,#6b4224f0,#3b2414f0)!important}
+.etabli .outil.choisi{background:radial-gradient(circle at 50% 40%,#f3dfa9,#c79a4b)!important}
 .prof .bulle{border:0!important}
 .main-nue.gantee .peau-main{fill:#f3ead8!important}
+.vue>.etabli .outil{align-self:center;justify-self:center;width:min(100%,180px);height:auto!important;aspect-ratio:1/1.08;padding:10px 8px!important}
+.vue>.etabli .outil svg{max-height:110px}
+@media (max-width:900px){.vue>.etabli{padding:10px!important;gap:8px!important}.vue>.etabli .outil{aspect-ratio:auto;width:100%;height:100%!important;padding:4px 2px!important;font-size:11px}.vue>.etabli .outil svg{max-height:54px}}
