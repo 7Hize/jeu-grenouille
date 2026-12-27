@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier de dissection — la grenouille</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/parchemin.css">
+<style>
+  html,body{height:100%;margin:0;overflow:hidden}
+  body{display:block}
+  #vue{position:fixed;inset:0;touch-action:none}
+  #vue canvas{display:block;width:100%;height:100%;cursor:grab}
+  #vue canvas.saisie{cursor:grabbing}
+  #vue canvas.survol{cursor:pointer}
+  .barre{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:10px;z-index:5}
+  .barre button{font:700 15px var(--texte);color:#fff3e3;background:linear-gradient(180deg,#c24536,#962b20);border:0;padding:11px 18px;box-shadow:0 3px 0 #5d150f,0 10px 18px #0006;clip-path:polygon(0 5%,100% 0,99% 95%,1% 100%);cursor:pointer}
+  .barre button.sec{background:linear-gradient(170deg,#2c2018,#1e150f);box-shadow:inset 0 0 0 1px #5a432e,0 10px 18px #0006}
+  .aide{position:fixed;top:18px;left:18px;z-index:5;max-width:320px;padding:12px 16px;background:#140f0bcc;color:#e6dccb;font:500 14px/1.45 var(--texte);box-shadow:inset 0 0 0 1px #5a432e}
+  .aide b{color:#d9a85a}
+</style>
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="vue"></div>
+<div class="aide"><b>Glisser</b> dans le vide : tourner · <b>Molette / pincement</b> : zoomer<br><b>Attraper une patte</b> : la plier · <b>Appuyer sur le corps</b> : il s'enfonce</div>
+<div class="barre">
+  <button id="bDos" type="button">Mettre sur le dos</button>
+  <button id="bCentre" type="button" class="sec">Recentrer</button>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from './js/vendor/OrbitControls.js';
+import { creerGrenouille } from './js/3d/grenouille.js';
+
+const hote = document.getElementById('vue');
+const rendu = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+rendu.setPixelRatio(Math.min(devicePixelRatio, 2));
+rendu.outputColorSpace = THREE.SRGBColorSpace;
+rendu.shadowMap.enabled = true; rendu.shadowMap.type = THREE.PCFSoftShadowMap;
+hote.appendChild(rendu.domElement);
+
+const scene = new THREE.Scene();
+// ciel chaud de fin de journée (provisoire, le décor viendra ensuite)
+{
+  const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d');
+  const d = g.createLinearGradient(0, 0, 0, 256); d.addColorStop(0, '#7fb6e8'); d.addColorStop(.55, '#f6d7a4'); d.addColorStop(1, '#e9a876');
+  g.fillStyle = d; g.fillRect(0, 0, 4, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; scene.background = t;
+}
+const camera = new THREE.PerspectiveCamera(36, 1, .05, 100);
+const VUE_INIT = { pos: new THREE.Vector3(0, 2.2, 4.6), cible: new THREE.Vector3(0, .2, 0) };
+camera.position.copy(VUE_INIT.pos);
+
+// lumières : soleil chaud + ciel
+scene.add(new THREE.HemisphereLight('#fff1da', '#6b5a3a', .75));
+const soleil = new THREE.DirectionalLight('#fff0d0', 3.1);
+soleil.position.set(3, 5, 4); soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048);
+soleil.shadow.camera.left = soleil.shadow.camera.bottom = -3; soleil.shadow.camera.right = soleil.shadow.camera.top = 3; soleil.shadow.bias = -.0015; soleil.shadow.radius = 4;
+scene.add(soleil);
+const contre = new THREE.DirectionalLight('#ffd6a8', .8); contre.position.set(-4, 2, -3); scene.add(contre);
+
+// plateau de dissection : bois clair + feutre
+const plateau = new THREE.Group(); scene.add(plateau);
+{
+  const bois = new THREE.MeshToonMaterial({ color: '#b5814a' });
+  const cadre = new THREE.Mesh(new THREE.BoxGeometry(4.2, .16, 3.2), bois); cadre.position.y = -.43; cadre.receiveShadow = true; plateau.add(cadre);
+  const feutre = new THREE.Mesh(new THREE.BoxGeometry(3.9, .04, 2.9), new THREE.MeshToonMaterial({ color: '#e8dcc0' })); feutre.position.y = -.34; feutre.receiveShadow = true; plateau.add(feutre);
+}
+
+
+
+const g = creerGrenouille();
+g.racine.position.y = .02;
+g.racine.traverse(o => { if (o.isMesh && o.name !== 'contour') o.castShadow = true; });
+scene.add(g.racine);
+g.corps.castShadow = false;
+// ombre de contact douce sous le corps
+const blob = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); const d = x.createRadialGradient(64, 64, 8, 64, 64, 64); d.addColorStop(0, 'rgba(60,35,15,.55)'); d.addColorStop(.6, 'rgba(60,35,15,.25)'); d.addColorStop(1, 'rgba(60,35,15,0)'); x.fillStyle = d; x.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(3.1, 2.7), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.y = -.318; return m; })();
+scene.add(blob);
+
+const ctrl = new OrbitControls(camera, rendu.domElement);
+ctrl.target.copy(VUE_INIT.cible); ctrl.enableDamping = true; ctrl.enablePan = false;
+ctrl.minDistance = 1.6; ctrl.maxDistance = 9; ctrl.rotateSpeed = .8;
+ctrl.update();
+
+/* ---------------- interactions : la rotation et la manipulation ne se gênent jamais */
+const ray = new THREE.Raycaster(), souris = new THREE.Vector2();
+let prise = null; // { type:'membre'|'corps', obj, x, y }
+function viser(e) {
+  const r = rendu.domElement.getBoundingClientRect();
+  souris.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(souris, camera);
+  return ray.intersectObject(g.racine, true)[0];
+}
+function articulationDe(o) { while (o && o.name !== 'genou' && o.name !== 'hanche') o = o.parent; return o; }
+
+rendu.domElement.addEventListener('pointerdown', e => {
+  const h = viser(e); if (!h) return;
+  const membre = h.object.userData.membre;
+  if (membre) prise = { type: 'membre', obj: articulationDe(h.object), membre, x: e.clientX, y: e.clientY };
+  else if (h.object === g.corps) { prise = { type: 'corps' }; g.presser(h.point); }
+  if (prise) { ctrl.enabled = false; rendu.domElement.setPointerCapture(e.pointerId); rendu.domElement.classList.add('saisie'); e.stopImmediatePropagation(); }
+}, true);
+rendu.domElement.addEventListener('pointermove', e => {
+  const r = rendu.domElement.getBoundingClientRect();
+  g.regarder(((e.clientX - r.left) / r.width - .5) * 2, -((e.clientY - r.top) / r.height - .5) * 2);
+  if (prise?.type === 'membre') {
+    const dx = (e.clientX - prise.x) * .012, dy = (e.clientY - prise.y) * .012; prise.x = e.clientX; prise.y = e.clientY;
+    const o = prise.obj, cote = prise.membre.userData.cote;
+    if (o.name === 'hanche') { o.rotation.y = THREE.MathUtils.clamp(o.rotation.y - dx * cote, -2.2, 2.2); o.rotation.z = THREE.MathUtils.clamp(o.rotation.z + dy * cote, -1.2, 1.2); }
+    else { o.rotation.y = THREE.MathUtils.clamp(o.rotation.y - dx * cote, -2.6, 2.6); o.rotation.x = THREE.MathUtils.clamp(o.rotation.x + dy, -1.2, 1.4); }
+  } else if (!prise) {
+    const h = viser(e); rendu.domElement.classList.toggle('survol', !!h);
+  }
+});
+const lacher = e => { if (!prise) return; if (prise.type === 'corps') g.relacher(); prise = null; ctrl.enabled = true; rendu.domElement.classList.remove('saisie'); };
+rendu.domElement.addEventListener('pointerup', lacher); rendu.domElement.addEventListener('pointercancel', lacher);
+
+let surLeDos = false;
+document.getElementById('bDos').onclick = e => { surLeDos = !surLeDos; g.poser(surLeDos ? 'dos' : 'debout'); e.target.textContent = surLeDos ? 'Remettre debout' : 'Mettre sur le dos'; };
+// recentrage en douceur
+let recentrage = 0;
+document.getElementById('bCentre').onclick = () => { recentrage = 1; };
+
+function taille() { const w = hote.clientWidth, h = hote.clientHeight; rendu.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener('resize', taille); taille();
+
+const horloge = new THREE.Clock();
+rendu.setAnimationLoop(() => {
+  const dt = Math.min(horloge.getDelta(), .05), t = horloge.elapsedTime;
+  if (recentrage > 0) { ctrl.enableDamping = false; const k = 1 - Math.exp(-dt * 9); camera.position.lerp(VUE_INIT.pos, k); ctrl.target.lerp(VUE_INIT.cible, k); if (camera.position.distanceTo(VUE_INIT.pos) < .01) { camera.position.copy(VUE_INIT.pos); recentrage = 0; ctrl.enableDamping = true; } }
+  g.maj(dt, t); ctrl.update(); rendu.render(scene, camera);
+});
+window.__grenouille = { g, camera, ctrl, scene, rendu, poser: m => { surLeDos = m === 'dos'; g.poser(m); } };
+</script>
+</body>
+</html>
