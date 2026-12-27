@@ -237,3 +237,4 @@ dialog h2{font:400 26px var(--titre)!important}
 .p-table td{padding:7px 10px;border-bottom:1px solid #2a1a0e33}
 .p-table td:first-child{font-family:var(--manuscrit);font-size:21px}
 #bRegistre{background:#5a140e!important;color:#e8dab4!important}
+.vers-bureau{display:inline-block;background:#140d08;color:#d8c8a4;font:italic 600 14px var(--texte);padding:6px 12px;border:1px solid #3a2a1a;text-decoration:none;transform:rotate(1deg);transition:transform .25s}.vers-bureau:hover{transform:rotate(1deg) translateY(-2px);color:#f0dfb8}

@@ -8,11 +8,11 @@ const CONTENU = {
   atelier: {
     projet: "FIL & AIGUILLES",
     titre: "L'Atelier de dissection",
-    sujetDuJour: "Anatomie et dissection : découvrir les secrets du vivant",
-    village: "Tsukimori",
-    villageKanji: "月守",
-    professeur: "Maître Genzo Akabane",
-    fonctionProf: "Médecin-couturier du laboratoire",
+    sujetDuJour: "Atelier ouvert du projet « Le Fil et l'Aiguille » : avant de recoudre, comprendre ce qu'on recoud",
+    village: "Konoha",
+    villageKanji: "木ノ葉",
+    professeur: "Ja Sôken",
+    fonctionProf: "Chercheur, projet « Le Fil et l'Aiguille »",
     grenouille: "Kinchaku"
   },
 
@@ -47,10 +47,11 @@ const CONTENU = {
   /* ---------------------------------------------------------- ÉTAPE 1 */
   accueil: {
     dialogues: [
-      "Entrez, et fermez la porte : la poussière est l'ennemie du médecin. Je suis Maître Akabane.",
-      "Voici Kinchaku, notre sujet d'étude. Une grenouille de tissu, cousue organe par organe pour que vous appreniez sans blesser personne.",
-      "La dissection demande de la précision, de la patience, de la méthode. Et du respect : on n'ouvre jamais un corps par simple curiosité.",
-      "Inscrivez votre nom au registre, lisez l'ordre de mission, puis commencez quand vous serez prêt."
+      "Entrez. Fermez derrière vous : la poussière salit les fils. Je suis Ja Sôken, et ceci est l'atelier du projet « Le Fil et l'Aiguille ».",
+      "Ce mois-ci, j'ai trouvé un fil ancien dans mes propres cicatrices, j'ai lié deux tissus avec un fil de chakra, puis j'ai lu la peau qui se répare. Avant d'aller plus loin, je veux que d'autres mains connaissent le chemin.",
+      "Voici le spécimen n° 7, que j'appelle Kinchaku. Il a été ouvert et recousu plus d'une fois. C'est sur lui qu'on s'exerce : jamais sur un shinobi, jamais sur vous.",
+      "Ouvrez-le avec méthode, nommez ce que vous voyez, puis refermez-le proprement. On n'ouvre jamais un corps par simple curiosité.",
+      "Inscrivez votre nom au registre. Chaque dossier terminé rejoint les archives du projet."
     ],
     panneaux: [
       { titre: "Objectifs", points: [
@@ -68,10 +69,10 @@ const CONTENU = {
         "Le chronomètre est indicatif : prenez votre temps" ] }
     ],
     curiosites: {
-      lanterne: "Le carillon chante quand le vent tourne. Un bon médecin écoute aussi ce qui l'entoure.",
-      bocaux: "Fils de soie, lin ciré, crin. Chaque tissu a son fil. Remettez cette bobine exactement où elle était.",
-      planche: "Kinchaku vous salue. Soyez doux avec elle : c'est elle qui va tout vous apprendre.",
-      lune: "Tsukimori signifie « gardien de la lune ». Nos médecins veillent quand les autres dorment."
+      lanterne: "La lampe à huile. Baissez-la si vos yeux fatiguent, jamais pendant une incision.",
+      bocaux: "Le bocal du premier jour. Le tissu qu'il contient ne s'est pas décomposé. Je ne l'explique toujours pas.",
+      planche: "Mon croquis du spécimen n° 7. Regardez les coutures : certaines ne sont pas de ma main.",
+      lune: "Cette lueur verte, c'est du chakra gardé en solution. Ne la touchez pas."
     }
   },
 
