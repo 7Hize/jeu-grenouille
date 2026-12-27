@@ -265,9 +265,17 @@ function etapeOrganes(scene) {
   function explorer(id) {
     const o = L[id]; Jeu.bruit("clic"); if (!vus.has(id)) { vus.add(id); organe(id).classList.add("vu"); }
     notes.innerHTML = ""; noter(id); compte(vus.size, 7, "organes étudiés"); Jeu.progression(vus.size / 7 * .4);
-    $("#of").innerHTML = `<article class="fiche"><h2>${o.nom}</h2><dl><dt>Fonction</dt><dd>${o.fonction}</dd><dt>Emplacement</dt><dd>${o.lieu}</dd><dt>Importance</dt><dd>${o.importance}</dd></dl></article>`;
+    $("#of").innerHTML = `<article class="fiche"><h2>${o.nom}</h2><p>${o.fonction}</p><button type="button" class="relire" data-relire="${id}">Rouvrir la planche</button></article>`;
+    planche(id);
     if (vus.size === 7 && !$("#bAssocier")) { Jeu.definirIndice(null); $("#oc").insertAdjacentHTML("afterend", `<div><button type="button" class="principal" id="bAssocier">Placer les étiquettes</button></div>`); $("#bAssocier").addEventListener("click", associer); }
   }
+  const rouge = (t, mot) => t.replace(new RegExp(`(${mot.split(" ")[0]})`, "i"), '<b class="rouge">$1</b>');
+  function planche(id) {
+    const o = L[id];
+    Jeu.rouleau({ titre: o.nom, kanji: { coeur: "心", poumons: "肺", foie: "肝", estomac: "胃", intestins: "腸", reins: "腎", vessie: "膀" }[id], dessin: DESSINS.planche(id),
+      colonnes: [["Fonction", rouge(o.fonction, o.nom)], ["Emplacement", o.lieu], ["Importance", o.importance]], note: G.notesJa[id] });
+  }
+  Jeu.activer(scene, "[data-relire]", b => planche(b.dataset.relire));
   function associer() {
     phase = "associer"; $("#bAssocier").parentNode.remove(); notes.innerHTML = ""; $$(".organe", svg).forEach(o => o.classList.remove("vu"));
     $("#ot").textContent = "Nommez les organes"; $("#oq").textContent = "Glissez chaque étiquette sur le bon organe, ou cliquez l'une puis l'autre."; compte(0, 7, "étiquettes placées"); Jeu.dire(G.associer);

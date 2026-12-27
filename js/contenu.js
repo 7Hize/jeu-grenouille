@@ -202,6 +202,15 @@ const CONTENU = {
       reins:     { nom: "Reins", fonction: "Ils filtrent le sang et produisent l'urine.", lieu: "Contre le dos, de chaque côté de la colonne vertébrale.", importance: "Ils éliminent les déchets et règlent la quantité d'eau du corps.", point: [314, 528], label: [84, 505], indice: "Deux formes allongées, sombres, sur les bords." },
       vessie:    { nom: "Vessie", fonction: "Elle stocke l'urine avant son évacuation.", lieu: "Tout en bas de la cavité, au centre.", importance: "Chez beaucoup de grenouilles, elle sert aussi de réserve d'eau en période sèche.", point: [408, 566], label: [716, 585], indice: "Une petite poche pâle, tout en bas." }
     },
+    notesJa: {
+      coeur: "Il bat encore sous la lampe. Trois chambres seulement. Je n'arrive pas à m'y habituer.",
+      poumons: "Deux petits sacs, presque rien. La peau respire plus qu'eux. Retenir cela.",
+      foie: "Trois lobes, une vésicule verte nichée dessous. Le plus lourd des organes, le plus patient.",
+      estomac: "Vide. Il n'a rien avalé depuis longtemps. Qui l'a nourri en dernier ?",
+      intestins: "Repliés serré, comme une couture qu'on aurait trop tirée.",
+      reins: "Cachés contre le dos. Il faut écarter le reste pour les voir. Comme toujours.",
+      vessie: "Une réserve d'eau, pas seulement un déchet. Le spécimen a été préparé pour durer."
+    },
     cas: [
       { organe: "reins", texte: "Cas n° 1 : les déchets s'accumulent dans le sang, il n'est plus filtré.", bravo: "Les reins. Sans filtre, le corps s'empoisonne lui-même." },
       { organe: "poumons", texte: "Cas n° 2 : hors de l'eau, le sujet s'essouffle et manque d'oxygène.", bravo: "Les poumons, bien sûr. La peau seule ne suffit pas à l'effort." },

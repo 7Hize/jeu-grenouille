@@ -62,10 +62,18 @@ const Jeu = (() => {
     o.type = type; o.frequency.setValueAtTime(f, n); g.gain.setValueAtTime(v, n); g.gain.exponentialRampToValueAtTime(.0001, n + d);
     o.connect(g).connect(audio.destination); o.start(n); o.stop(n + d);
   }
+  /* Bruits de la salle : verre, métal, papier, goutte. Rien de joyeux. */
+  function souffle(t, d, v, f = 900) { const n = audio.currentTime + t, b = audio.createBuffer(1, Math.ceil(audio.sampleRate * d), audio.sampleRate), x = b.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / x.length);
+    const s = audio.createBufferSource(), fl = audio.createBiquadFilter(), g = audio.createGain(); s.buffer = b; fl.type = "bandpass"; fl.frequency.value = f; fl.Q.value = .8; g.gain.value = v; s.connect(fl).connect(g).connect(audio.destination); s.start(n); }
   const partitions = {
-    juste: () => { note(587, 0, .25, "triangle"); note(880, .09, .4, "triangle"); }, erreur: () => { note(170, 0, .22, "triangle", .1); note(130, .1, .3, "triangle", .1); },
-    clic: () => note(420, 0, .06, "square", .025), pique: () => { note(1500, 0, .05, "triangle"); note(210, .04, .12); }, coupe: () => { note(2600, 0, .04, "square", .02); note(1900, .06, .05, "square", .02); },
-    papier: () => { for (let i = 0; i < 6; i++) note(240 + Math.random() * 200, i * .06, .09, "triangle", .03); }, tampon: () => note(75, 0, .4, "sine", .4)
+    juste: () => { note(1760, 0, .5, "sine", .025); note(2637, .015, .35, "sine", .012); },
+    erreur: () => { note(98, 0, .35, "sine", .12); souffle(0, .12, .05, 300); },
+    clic: () => souffle(0, .07, .05, 1800),
+    pique: () => { note(3100, 0, .05, "sine", .03); note(180, .02, .1, "sine", .05); },
+    coupe: () => { souffle(0, .09, .06, 4200); souffle(.08, .07, .04, 3600); },
+    papier: () => { souffle(0, .35, .07, 1400); souffle(.12, .25, .05, 2600); },
+    tampon: () => { note(62, 0, .35, "sine", .35); souffle(0, .05, .08, 500); },
+    goutte: () => { const n = audio.currentTime, o = audio.createOscillator(), g = audio.createGain(); o.frequency.setValueAtTime(1300, n); o.frequency.exponentialRampToValueAtTime(420, n + .12); g.gain.setValueAtTime(.05, n); g.gain.exponentialRampToValueAtTime(.0001, n + .2); o.connect(g).connect(audio.destination); o.start(n); o.stop(n + .22); }
   };
   function bruit(n) { if (!son) return; try { audio ??= new AudioContext(); if (audio.state === "suspended") audio.resume(); partitions[n](); } catch { /* sans audio */ } }
 
@@ -144,6 +152,31 @@ const Jeu = (() => {
     const plans = $$("#decorPeint .plan");
     (function boucle() { cx += (tx - cx) * .05; cy += (ty - cy) * .05; plans.forEach(p => { const k = +p.dataset.p; p.setAttribute("transform", `translate(${(-cx * k).toFixed(2)} ${(-cy * k * .5).toFixed(2)})`); }); $("#decorPhoto").style.transform = `scale(1.04) translate(${(-cx * 10).toFixed(1)}px, ${(-cy * 6).toFixed(1)}px)`; requestAnimationFrame(boucle); })();
   }
+  /* Le spécimen tressaille parfois, rarement. */
+  let tic = null;
+  function tressaillement() { clearTimeout(tic); if (calme) return; tic = setTimeout(() => { const g = $(".grenouille.endormie, #table .grenouille"); if (g) { g.classList.add("tressaille"); setTimeout(() => g.classList.remove("tressaille"), 700); } tressaillement(); }, 22000 + Math.random() * 26000); }
+
+  /* ------------------------------------------------ Le rouleau d'explication
+     Se déroule, l'encre se trace, puis le sceau s'imprime. Un clic passe l'animation. */
+  function rouleau({ titre, kanji = "", dessin = "", colonnes = [], note = "", fermer = "Refermer le rouleau" }) {
+    $("#parchemin")?.remove(); bruit("papier");
+    const r = document.createElement("div"); r.id = "parchemin"; r.className = "parchemin-voile";
+    r.innerHTML = `<div class="parchemin" role="dialog" aria-label="${echapper(titre)}"><div class="p-roule" aria-hidden="true"></div>
+      <div class="p-feuille"><div class="p-planche">${dessin}</div>
+        <div class="p-texte"><div class="p-cadre"><h2 class="p-titre">${titre}${kanji ? `<span class="p-kanji" aria-hidden="true">${kanji}</span>` : ""}</h2>
+          <div class="p-colonnes">${colonnes.map(([t, x]) => `<section><h3>${t}</h3><p>${x}</p></section>`).join("")}</div>
+          ${note ? `<p class="p-note">${note}<span>— Ja Sôken</span></p>` : ""}</div>
+          <button type="button" class="p-fermer">${fermer}</button></div></div>
+      <div class="p-sceau" aria-hidden="true">検</div><div class="p-corde" aria-hidden="true"></div></div>`;
+    document.body.append(r);
+    const passer = () => r.classList.add("fini");
+    if (calme) passer(); else setTimeout(() => { bruit("tampon"); }, 2300);
+    r.addEventListener("click", e => { if (e.target.closest(".p-fermer") || e.target === r) { r.classList.add("ferme"); bruit("papier"); setTimeout(() => r.remove(), calme ? 0 : 450); return; } passer(); });
+    addEventListener("keydown", function k(e) { if (e.key === "Escape" && r.isConnected) { r.querySelector(".p-fermer").click(); removeEventListener("keydown", k); } });
+    r.querySelector(".p-fermer").focus({ preventScroll: true });
+    return r;
+  }
+
   /* Nom au survol des organes annexes (pancréas, rate, corps adipeux) et précisions */
   addEventListener("pointermove", e => {
     const n = $("#nomSurvol"), a = e.target.closest?.(".annexe[data-nom]");
@@ -174,8 +207,7 @@ const Jeu = (() => {
     const scene = $("#scene"); scene.className = "scene"; scene.innerHTML = "";
     $$("#listeEtapes li").forEach((li, i) => { li.className = i < n ? "faite" : i === n ? "active" : ""; li.toggleAttribute("aria-current", i === n); });
     progression(0); ETAPES[n](scene); scene.focus({ preventScroll: true });
-    /* Chaque table de travail s'ouvre sur le village : photo assets/fond.jpg si présente, sinon village peint. */
-    if (!scene.classList.contains("accueil")) $$(".vue", scene).forEach(v => v.insertAdjacentHTML("afterbegin", `<div class="vue-fond" aria-hidden="true">${$("#decor").classList.contains("avec-photo") ? `<div class="vue-photo"></div>` : DESSINS.village}${DESSINS.salle}</div>`));
+    tressaillement();
   }
   function aller(n) {
     nettoyer(); etat.etape = n; if (n > 0 && n < 6) memoire.ecrire(); if (n >= 6) { chrono = false; memoire.effacer(); }
@@ -201,5 +233,5 @@ const Jeu = (() => {
     $("#cOui").addEventListener("click", () => { $("#confirmation").close(); recommencer(); });
     monter(0);
   }
-  return { get etat() { return etat; }, get signal() { return controle.signal; }, tache, bilan, progression, dire, monologue, definirIndice, bruit, deplacable, depots, deposerChoix, activer, pointSVG, curseur, apres, aller, demarrer, reprendre, recommencer, memoire, initialiser };
+  return { rouleau, get etat() { return etat; }, get signal() { return controle.signal; }, tache, bilan, progression, dire, monologue, definirIndice, bruit, deplacable, depots, deposerChoix, activer, pointSVG, curseur, apres, aller, demarrer, reprendre, recommencer, memoire, initialiser };
 })();
