@@ -72,15 +72,28 @@ const Jeu = (() => {
   /* --------------------------------------------------------- Professeur */
   let frappe, complet = "", suite = null;
   function finirPhrase() { clearInterval(frappe); $("#profTexte").textContent = complet; $("#prof").classList.remove("parle"); }
+  /* Aide discrète : un rond dans le coin. Rien ne s'ouvre seul ; une pastille signale un nouveau conseil. */
+  let fermeture = null, attente = null;
+  const ouverte = () => !$("#bulleAide").hidden;
+  function ouvrirAide(v) {
+    $("#bulleAide").hidden = !v; $("#bAide").setAttribute("aria-expanded", v); clearTimeout(fermeture);
+    if (v) { $("#prof").classList.remove("nouveau", "bloque", "alerte"); finirPhrase(); fermeture = setTimeout(() => ouvrirAide(false), 9000); }
+  }
+  function veiller() { clearTimeout(attente); $("#prof").classList.remove("bloque"); attente = setTimeout(() => $("#prof").classList.add("bloque"), 25000); }
+  ["pointerdown", "keydown"].forEach(t => addEventListener(t, veiller, { passive: true }));
   function dire(texte, humeur = "neutre") {
     clearInterval(frappe); suite = null; complet = texte; let i = 0;
     $("#prof").dataset.humeur = humeur; $("#profVoix").textContent = texte;
-    if (calme) return finirPhrase();
+    if (!ouverte()) { $("#prof").classList.add("nouveau"); if (humeur === "severe") { const p = $("#prof"); p.classList.remove("alerte"); void p.offsetWidth; p.classList.add("alerte"); } }
+    else { clearTimeout(fermeture); fermeture = setTimeout(() => ouvrirAide(false), 9000); }
+    if (calme || !ouverte()) return finirPhrase();
     $("#prof").classList.add("parle");
     frappe = setInterval(() => { i += 2; $("#profTexte").textContent = texte.slice(0, i); if (i >= texte.length) finirPhrase(); }, 28);
   }
   function monologue(lignes, i = 0) { dire(lignes[i]); if (i + 1 < lignes.length) suite = () => monologue(lignes, i + 1); }
-  $(".bulle").addEventListener("click", () => { if ($("#prof").classList.contains("parle")) finirPhrase(); else if (suite) suite(); });
+  $("#bAide").addEventListener("click", () => { bruit("clic"); ouvrirAide(!ouverte()); });
+  $("#bulleAide").addEventListener("click", e => { if (e.target.closest("#bIndice")) return; if ($("#prof").classList.contains("parle")) finirPhrase(); else if (suite) suite(); else ouvrirAide(false); });
+  addEventListener("pointerdown", e => { if (ouverte() && !e.target.closest("#prof")) ouvrirAide(false); });
   function definirIndice(f) { indice = f; $("#bIndice").disabled = !f; }
   $("#bIndice").addEventListener("click", () => { bruit("clic"); indice?.(); });
 
@@ -120,6 +133,27 @@ const Jeu = (() => {
   function curseur(outil) { const c = $("#curseur"); c.innerHTML = outil ? DESSINS.outil(outil) : ""; c.dataset.outil = outil || ""; if (!outil) c.classList.remove("actif"); }
   addEventListener("pointermove", e => { const c = $("#curseur"); if (!c.dataset.outil) return; c.classList.toggle("actif", e.pointerType === "mouse" && !!e.target.closest?.(".vue")); c.style.transform = `translate(${e.clientX + 10}px, ${e.clientY + 8}px)`; });
 
+  /* ------------------------------------------------ Décor du village
+     assets/fond.jpg est utilisé s'il existe ; sinon, le village peint. */
+  function decor() {
+    $("#decorPeint").innerHTML = DESSINS.village; $("#decorSalle").innerHTML = DESSINS.salle;
+    const img = new Image(); img.onload = () => { $("#decorPhoto").style.backgroundImage = `url("assets/fond.jpg")`; $("#decor").classList.add("avec-photo"); }; img.src = "assets/fond.jpg";
+    if (calme) return;
+    let cx = 0, cy = 0, tx = 0, ty = 0;
+    addEventListener("pointermove", e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; }, { passive: true });
+    const plans = $$("#decorPeint .plan");
+    (function boucle() { cx += (tx - cx) * .05; cy += (ty - cy) * .05; plans.forEach(p => { const k = +p.dataset.p; p.setAttribute("transform", `translate(${(-cx * k).toFixed(2)} ${(-cy * k * .5).toFixed(2)})`); }); $("#decorPhoto").style.transform = `scale(1.04) translate(${(-cx * 10).toFixed(1)}px, ${(-cy * 6).toFixed(1)}px)`; requestAnimationFrame(boucle); })();
+  }
+  /* Nom au survol des organes annexes (pancréas, rate, corps adipeux) et précisions */
+  addEventListener("pointermove", e => {
+    const n = $("#nomSurvol"), a = e.target.closest?.(".annexe[data-nom]");
+    if (!a) { n.classList.remove("visible"); return; }
+    n.textContent = a.dataset.nom; n.classList.add("visible"); n.style.transform = `translate(${e.clientX + 14}px, ${e.clientY - 30}px)`;
+  }, { passive: true });
+  /* Le curseur-instrument s'anime quand on appuie : le scalpel tranche, les ciseaux se ferment, la pince serre. */
+  addEventListener("pointerdown", () => { const c = $("#curseur"); if (c.dataset.outil) c.classList.add("appui"); });
+  addEventListener("pointerup", () => $("#curseur").classList.remove("appui"));
+
   /* ------------------------------------------------ Rouleau et navigation */
   function apres(ms, f) { const j = jeton; setTimeout(() => j === jeton && f(), calme ? Math.min(ms, 300) : ms); }
   function dessinerPapier() {
@@ -140,6 +174,8 @@ const Jeu = (() => {
     const scene = $("#scene"); scene.className = "scene"; scene.innerHTML = "";
     $$("#listeEtapes li").forEach((li, i) => { li.className = i < n ? "faite" : i === n ? "active" : ""; li.toggleAttribute("aria-current", i === n); });
     progression(0); ETAPES[n](scene); scene.focus({ preventScroll: true });
+    /* Chaque table de travail s'ouvre sur le village : photo assets/fond.jpg si présente, sinon village peint. */
+    if (!scene.classList.contains("accueil")) $$(".vue", scene).forEach(v => v.insertAdjacentHTML("afterbegin", `<div class="vue-fond" aria-hidden="true">${$("#decor").classList.contains("avec-photo") ? `<div class="vue-photo"></div>` : DESSINS.village}${DESSINS.salle}</div>`));
   }
   function aller(n) {
     nettoyer(); etat.etape = n; if (n > 0 && n < 6) memoire.ecrire(); if (n >= 6) { chrono = false; memoire.effacer(); }
@@ -156,7 +192,7 @@ const Jeu = (() => {
   function initialiser() {
     const a = CONTENU.atelier;
     $("#embleme").innerHTML = DESSINS.embleme; $("#nomProjet").textContent = a.projet; $("#nomAtelier").textContent = `${a.titre}, village de ${a.village}`;
-    $("#portrait").innerHTML = DESSINS.professeur; $("#profNom").textContent = a.professeur;
+    $("#profNom").textContent = a.professeur; veiller(); decor();
     $("#listeEtapes").innerHTML = CONTENU.etapes.map(e => `<li title="${e.titre}">${e.numeral}<span>${e.court}</span></li>`).join("");
     dessinerPapier();
     $("#bSon").addEventListener("click", () => { son = !son; $("#bSon").textContent = son ? "Son activé" : "Son coupé"; $("#bSon").setAttribute("aria-pressed", son); bruit("clic"); });

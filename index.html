@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="css/parchemin.css">
 </head>
 <body>
+<div class="decor" id="decor" aria-hidden="true"><div class="decor-photo" id="decorPhoto"></div><div class="decor-peint" id="decorPeint"></div><div class="decor-salle" id="decorSalle"></div></div>
+<div id="nomSurvol" class="nom-survol" aria-hidden="true"></div>
 <header class="entete">
   <div class="marque"><span id="embleme"></span><div><strong id="nomProjet"></strong><small id="nomAtelier"></small></div></div>
   <div class="fil" id="fil" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -36,11 +38,11 @@
   <div class="intertitre" id="intertitre" aria-hidden="true"></div>
 </main>
 
-<footer class="prof" id="prof" data-humeur="neutre">
-  <div class="portrait" id="portrait"></div>
-  <div class="bulle"><p class="prof-nom" id="profNom"></p><p id="profTexte" aria-hidden="true"></p><p id="profVoix" class="invisible" aria-live="polite"></p></div>
-  <button id="bIndice" type="button" disabled title="Un indice réduit les points de la tâche en cours, sans compter d'erreur">Demander un indice</button>
-</footer>
+<aside class="prof" id="prof" data-humeur="neutre">
+  <button type="button" class="aide-rond" id="bAide" aria-expanded="false" aria-controls="bulleAide" title="Conseil du maître"><span aria-hidden="true">助</span><i class="pastille" aria-hidden="true"></i></button>
+  <div class="bulle" id="bulleAide" hidden><p class="prof-nom" id="profNom"></p><p id="profTexte"></p><button id="bIndice" type="button" disabled title="Un indice réduit les points de la tâche en cours, sans compter d'erreur">Un indice</button></div>
+  <p id="profVoix" class="invisible" aria-live="polite"></p>
+</aside>
 
 <div id="curseur" aria-hidden="true"></div>
 <dialog id="confirmation">

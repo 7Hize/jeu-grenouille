@@ -68,9 +68,9 @@ const CONTENU = {
         "Le chronomètre est indicatif : prenez votre temps" ] }
     ],
     curiosites: {
-      lanterne: "La lanterne ? Une bonne lumière évite la moitié des erreurs. Rallumez-la, je vous prie.",
-      bocaux: "Fils de soie, lin ciré, crin. Chaque tissu a son fil. Remettez ce bocal exactement où il était.",
-      planche: "Cette planche m'a pris trois hivers. Observez-la bien, elle vous servira.",
+      lanterne: "Le carillon chante quand le vent tourne. Un bon médecin écoute aussi ce qui l'entoure.",
+      bocaux: "Fils de soie, lin ciré, crin. Chaque tissu a son fil. Remettez cette bobine exactement où elle était.",
+      planche: "Kinchaku vous salue. Soyez doux avec elle : c'est elle qui va tout vous apprendre.",
       lune: "Tsukimori signifie « gardien de la lune ». Nos médecins veillent quand les autres dorment."
     }
   },
@@ -112,14 +112,14 @@ const CONTENU = {
     zones: {
       tete:     { nom: "Tête", lignes: ["Tête"], texte: "Large et plate, elle s'attache directement au tronc : la grenouille n'a pas de cou marqué.", note: "Derrière chaque œil, un disque rond, le tympan, capte les sons.", point: [548, 165], label: [790, 70] },
       yeux:     { nom: "Yeux", lignes: ["Yeux"], texte: "Saillants, ils offrent un champ de vision très étendu, même quand le corps reste immergé.", note: "Ils s'enfoncent dans le crâne pendant la déglutition et aident à pousser la proie.", point: [285, 85], label: [30, 60] },
-      bouche:   { nom: "Bouche", lignes: ["Bouche"], texte: "Très large. Celle de Kinchaku s'ouvre par un fermoir de laiton, comme une bourse.", note: "Chez la vraie grenouille, la langue est fixée à l'avant de la bouche et se projette vers la proie.", point: [545, 212], label: [860, 165] },
+      bouche:   { nom: "Bouche", lignes: ["Bouche"], texte: "Très large. Celle de Kinchaku est cousue d'un grand sourire, et pourtant elle s'ouvre.", note: "Chez la vraie grenouille, la langue est fixée à l'avant de la bouche et se projette vers la proie.", point: [545, 212], label: [860, 165] },
       bras:     { nom: "Membres antérieurs", lignes: ["Membres", "antérieurs"], texte: "Courts et robustes, terminés par quatre doigts. Ils soutiennent l'avant du corps.", note: "Ils amortissent la réception après un saut.", point: [118, 250], label: [-55, 215] },
       jambes:   { nom: "Membres postérieurs", lignes: ["Membres", "postérieurs"], texte: "Longs et très musclés, avec cinq orteils reliés par une palmure.", note: "Ils servent à la fois de ressorts pour sauter et de rames pour nager.", point: [100, 640], label: [-60, 560] },
       abdomen:  { nom: "Abdomen", lignes: ["Abdomen"], texte: "Face ventrale, claire et souple. Elle recouvre la cavité où se logent les principaux organes.", note: "La grenouille n'a pas de cage thoracique complète : ses organes sont peu protégés de ce côté.", point: [505, 460], label: [860, 420] },
-      peau:     { nom: "Peau", lignes: ["Peau"], texte: "Fine, humide et riche en vaisseaux sanguins. Ici, un tissu violet à motif tressé.", note: "Elle laisse passer l'oxygène : la grenouille respire aussi par la peau.", point: [232, 440], label: [-45, 400] }
+      peau:     { nom: "Peau", lignes: ["Peau"], texte: "Fine, humide et riche en vaisseaux sanguins. Ici, une polaire verte toute douce.", note: "Elle laisse passer l'oxygène : la grenouille respire aussi par la peau.", point: [232, 440], label: [-45, 400] }
     },
     enigmes: [
-      { zone: "peau",    question: "Montrez-moi la structure qui permet de respirer sans les poumons.", indice: "Elle enveloppe tout le corps. Visez le tissu violet, sur les flancs.", bravo: "La peau, oui. C'est pourquoi elle doit toujours rester humide." },
+      { zone: "peau",    question: "Montrez-moi la structure qui permet de respirer sans les poumons.", indice: "Elle enveloppe tout le corps. Visez la polaire verte, sur les flancs.", bravo: "La peau, oui. C'est pourquoi elle doit toujours rester humide." },
       { zone: "jambes",  question: "Où se trouve la palmure qui propulse la grenouille dans l'eau ?", indice: "Cherchez les membres les plus longs, ceux qui servent aussi à sauter.", bravo: "Exact : cinq orteils palmés à l'arrière." },
       { zone: "yeux",    question: "Quelle partie s'enfonce dans le crâne pour aider à avaler une proie ?", indice: "Vous vous en servez en ce moment même pour lire.", bravo: "Étonnant, n'est-ce pas ? Voir et avaler, deux rôles pour un même organe." },
       { zone: "bras",    question: "Quels membres amortissent la réception d'un saut ?", indice: "On y compte quatre doigts seulement.", bravo: "Les membres antérieurs. Courts, mais solides." },
@@ -147,7 +147,7 @@ const CONTENU = {
         explication: "Un sujet immobile permet une incision nette. S'il bougeait, la lame pourrait dévier et abîmer un organe." },
       { nom: "Soulever le tissu", but: "Il faut décoller la paroi des organes avant d'inciser. Quel instrument la saisit sans la couper ?", outil: "pince", zone: "basventre", geste: "soulever",
         questionZone: "Où saisir la paroi pour commencer l'ouverture ?",
-        consigne: "Maintenez le clic sur le point, puis relâchez quand la jauge est dans la zone violette.",
+        consigne: "Maintenez le clic sur le point, puis relâchez quand la jauge est dans la zone dorée.",
         indiceOutil: "Deux branches, aucune lame.", indiceZone: "On commence en bas de la face claire, puis on remontera.", indiceGeste: "Relâchez un peu après la moitié de la jauge.",
         tropPeu: "Trop timide : la paroi touche encore les organes. Tirez davantage.", tropFort: "Doucement ! Vous allez déchirer la paroi. Relâchez plus tôt.",
         explication: "En soulevant la paroi, on crée un espace vide sous elle. La lame ne risque plus de toucher les organes." },
@@ -195,11 +195,11 @@ const CONTENU = {
     fin: "Couture régulière. Kinchaku vous remercie, à sa façon. Passons à l'évaluation.",
     liste: {
       coeur:     { nom: "Cœur", fonction: "Il pompe le sang et le fait circuler dans tout le corps.", lieu: "En haut de la cavité, au centre, juste au-dessus du foie.", importance: "Sans lui, ni oxygène ni nutriments n'atteignent les organes. Celui de la grenouille a trois cavités, contre quatre chez l'humain.", point: [410, 335], label: [716, 345], indice: "Il bat, tout en haut et au centre." },
-      poumons:   { nom: "Poumons", fonction: "Ils font passer l'oxygène de l'air vers le sang et rejettent le dioxyde de carbone.", lieu: "De chaque côté du cœur, en haut de la cavité.", importance: "Ils travaillent avec la peau, qui assure une partie de la respiration.", point: [312, 360], label: [84, 345], indice: "Il y en a deux, comme des petits sacs, de part et d'autre du cœur." },
+      poumons:   { nom: "Poumons", fonction: "Ils font passer l'oxygène de l'air vers le sang et rejettent le dioxyde de carbone.", lieu: "De chaque côté du cœur, en haut de la cavité.", importance: "Ils travaillent avec la peau, qui assure une partie de la respiration.", point: [302, 396], label: [84, 345], indice: "Il y en a deux, comme des petits sacs, de part et d'autre du cœur." },
       foie:      { nom: "Foie", fonction: "Il produit la bile, stocke des réserves d'énergie et neutralise des substances toxiques.", lieu: "Au centre de la cavité, sous le cœur.", importance: "C'est l'un des plus gros organes : il participe à la digestion et protège l'organisme.", point: [350, 405], label: [84, 425], indice: "C'est la grande masse brun-rouge à plusieurs lobes." },
       estomac:   { nom: "Estomac", fonction: "Il brasse les aliments et commence à les digérer grâce à ses sucs acides.", lieu: "À gauche du sujet (à droite pour vous), sous le foie.", importance: "Il transforme une proie avalée entière en une bouillie que l'intestin peut absorber.", point: [482, 445], label: [716, 425], indice: "Une poche courbe et ocre, à droite de l'image." },
-      intestins: { nom: "Intestins", fonction: "Ils terminent la digestion et absorbent les nutriments.", lieu: "Dans la partie basse, repliés sous l'estomac.", importance: "Leur grande longueur augmente la surface d'absorption : c'est là que la nourriture devient utile.", point: [425, 505], label: [716, 505], indice: "Un long tube rose replié." },
-      reins:     { nom: "Reins", fonction: "Ils filtrent le sang et produisent l'urine.", lieu: "Contre le dos, de chaque côté de la colonne vertébrale.", importance: "Ils éliminent les déchets et règlent la quantité d'eau du corps.", point: [308, 505], label: [84, 505], indice: "Deux formes allongées, sombres, sur les bords." },
+      intestins: { nom: "Intestins", fonction: "Ils terminent la digestion et absorbent les nutriments.", lieu: "Dans la partie basse, repliés sous l'estomac.", importance: "Leur grande longueur augmente la surface d'absorption : c'est là que la nourriture devient utile.", point: [380, 512], label: [716, 505], indice: "Un long tube rose replié." },
+      reins:     { nom: "Reins", fonction: "Ils filtrent le sang et produisent l'urine.", lieu: "Contre le dos, de chaque côté de la colonne vertébrale.", importance: "Ils éliminent les déchets et règlent la quantité d'eau du corps.", point: [314, 528], label: [84, 505], indice: "Deux formes allongées, sombres, sur les bords." },
       vessie:    { nom: "Vessie", fonction: "Elle stocke l'urine avant son évacuation.", lieu: "Tout en bas de la cavité, au centre.", importance: "Chez beaucoup de grenouilles, elle sert aussi de réserve d'eau en période sèche.", point: [408, 566], label: [716, 585], indice: "Une petite poche pâle, tout en bas." }
     },
     cas: [

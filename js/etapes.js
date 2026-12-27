@@ -198,7 +198,7 @@ function etapeDissection(scene) {
       surClic(c => { const k = +c.dataset.n - 1; c.remove(); piques.append(svgEl(DESSINS.epingle(...pts[k], k))); Jeu.bruit("pique"); if (++n === pts.length) Jeu.apres(500, ok); });
     },
     soulever(ok) {
-      guide.innerHTML = `<g class="pli" style="opacity:0"><path d="M352 556Q400 500 448 556Q400 584 352 556Z" fill="#fff9ea" stroke="#8a7352" stroke-width="4"/><path d="M400 526V566" stroke="#8a7352" stroke-width="3"/></g>${cible(400, 556, "")}<g transform="translate(640 330)"><rect width="38" height="240" rx="8" fill="#14111b" stroke="#fff" stroke-width="3"/><rect x="3" y="48" width="32" height="60" fill="#8f6bc4"/><rect id="niveau" x="9" y="237" width="20" height="0" fill="#f1d28b"/></g>`;
+      guide.innerHTML = `<g class="pli" style="opacity:0"><path d="M352 556Q400 500 448 556Q400 584 352 556Z" fill="#fff9ea" stroke="#8a7352" stroke-width="4"/><path d="M400 526V566" stroke="#8a7352" stroke-width="3"/></g>${cible(400, 556, "")}<g transform="translate(640 330)"><rect width="38" height="240" rx="8" fill="#14111b" stroke="#fff" stroke-width="3"/><rect x="3" y="48" width="32" height="60" fill="#d9a85a"/><rect id="niveau" x="9" y="237" width="20" height="0" fill="#5cc63a"/></g>`;
       const c = $(".cible", guide), pli = $(".pli", guide); let v = 0, h = null;
       const maj = () => { $("#niveau").setAttribute("y", 237 - v * 2.34); $("#niveau").setAttribute("height", v * 2.34); pli.style.opacity = Math.min(1, v / 25); pli.setAttribute("transform", `translate(0 ${-v * .25}) scale(1 ${1 + v / 180})`); };
       const debut = () => { if (h || phase !== "geste") return; h = setInterval(() => { v = Math.min(100, v + 1.1); maj(); if (v >= 100) lacher(); }, 24); };
