@@ -1,0 +1,165 @@
+/* =========================================================
+   Habillage « Parchemin » — repris du Bureau de Ja Sôken
+   Bureau en bois sombre, feuilles de parchemin, cuir sombre,
+   accent vermillon, Outfit (texte et titres), Caveat (manuscrit).
+   Chargé après theme.css et jeu.css : il ne change que l'apparence.
+   ========================================================= */
+@font-face{font-family:"Fil Texte";font-weight:100 449;font-display:swap;src:url("../polices/outfit-500.woff2") format("woff2")}
+@font-face{font-family:"Fil Texte";font-weight:450 549;font-display:swap;src:url("../polices/outfit-600.woff2") format("woff2")}
+@font-face{font-family:"Fil Texte";font-weight:550 649;font-display:swap;src:url("../polices/outfit-700.woff2") format("woff2")}
+@font-face{font-family:"Fil Texte";font-weight:650 900;font-display:swap;src:url("../polices/outfit-800.woff2") format("woff2")}
+@font-face{font-family:"Fil Titre";font-weight:100 900;font-display:swap;src:url("../polices/outfit-800.woff2") format("woff2")}
+@font-face{font-family:"Fil Main";font-weight:100 900;font-display:swap;src:url("../polices/caveat-700.woff2") format("woff2")}
+
+:root{
+  --noir:#0f0b08;--anthracite:#2c2018;--anthracite-clair:#4a3626;
+  --washi:#c4b08a;--washi-clair:#d6c49d;--washi-ombre:#ae9873;
+  --encre:#170f09;--encre-douce:#4a3826;
+  --violet:#2c2018;--violet-clair:#d9a85a;
+  --rouge:#b0372b;--rouge-clair:#f08a7c;--laiton:#d9a85a;--vert:#4a5a2a;
+  --titre:"Fil Titre","Yu Mincho",serif;
+  --texte:"Fil Texte","Yu Gothic UI",system-ui,sans-serif;
+  --manuscrit:"Fil Main","Segoe Print",cursive;
+  --cuir:linear-gradient(170deg,#2c2018,#1e150f);
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --fibre:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --papierfond:radial-gradient(ellipse at 50% 40%,transparent 55%,#4f3b2255 100%),var(--fibre),linear-gradient(170deg,#e0cfa8,#cdb994 50%,#bba57f);
+}
+::selection{background:#b0372b66}
+:focus-visible{outline-color:var(--laiton)}
+.papier :focus-visible{outline-color:var(--rouge)}
+h1,h2,h3{font-weight:800;letter-spacing:-.01em}
+
+/* ---------- bureau en bois ---------- */
+body{color:#e6dccb;background:
+  radial-gradient(ellipse 75% 60% at 55% 35%,transparent,#070504 92%),
+  var(--noise),
+  repeating-linear-gradient(91deg,#ffffff03 0 2px,#00000010 2px 6px,#ffffff02 6px 11px,#00000006 11px 19px),
+  linear-gradient(180deg,#1b140f,#0f0b08)}
+
+/* ---------- barre de défilement : fil rouge ---------- */
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:#b0372b #140f0b}}
+.carnet,.copie,.dossier{scrollbar-color:auto}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-track{background:linear-gradient(90deg,transparent 5px,#6e5a3e88 5px,#6e5a3e88 7px,transparent 7px);border-radius:6px}
+::-webkit-scrollbar-thumb{border-radius:6px;border:2px solid transparent;background-clip:padding-box;background-color:#b0372b;background-image:repeating-linear-gradient(170deg,#c0453a 0 3px,#8d2418 3px 5px)}
+
+/* ---------- en-tête : bandeau de cuir cousu ---------- */
+.entete{position:relative;background:radial-gradient(ellipse at 30% 0,#3a2a1e,#1e150f 70%),var(--noise);background-blend-mode:overlay;border-bottom:0;box-shadow:inset 0 -1px 0 #4a3626,0 10px 24px -10px #000c}
+.entete::after{content:"";position:absolute;left:10px;right:10px;bottom:6px;border-bottom:1.5px dashed #8a6a46aa;pointer-events:none}
+.marque svg{color:#d4574a;filter:drop-shadow(0 0 8px #b0372b55)}
+.marque strong{font-size:20px;color:#efe3cf}
+.marque small{color:#cdbb9a}
+.fil-trace{background:repeating-linear-gradient(90deg,#6e5a3e 0 4px,transparent 4px 14px)}
+.fil-cousu{background:repeating-linear-gradient(90deg,#c0453a 0 14px,#8d2418 14px 18px)}
+.mesures div{background:var(--cuir);border:0;border-radius:0;box-shadow:inset 0 0 0 1px #5a432e,0 4px 8px -4px #000b;transform:rotate(var(--r,-.8deg))}
+.mesures div:nth-child(even){--r:.8deg}
+.mesures dt{font:700 10.5px var(--texte);letter-spacing:.14em;text-transform:uppercase;color:var(--laiton)}
+.mesures dd{font:800 18px var(--texte);color:#fff3e3}
+@keyframes choc{40%{transform:scale(1.14);background:#8d2418}}
+.reglages button,#bIndice{border:1px solid #6e5a3e;border-radius:0;background:#140f0bcc;color:#e6dccb;font-weight:600;clip-path:polygon(0 5%,100% 0,99% 95%,1% 100%)}
+.reglages button:hover,#bIndice:not(:disabled):hover{background:#2a1f17;border-color:var(--laiton)}
+
+/* ---------- rouleau et papier ---------- */
+.rouleau{filter:drop-shadow(0 18px 24px #000c)}
+.papier{color:var(--encre)}
+.tige{background:linear-gradient(90deg,#0007,#fff3 35%,#0000 55%,#0008),repeating-linear-gradient(45deg,#7a1d14 0 7px,#8d2418 7px 14px);border-block-color:#1e150f}
+.intertitre{color:#fff3e3}
+.intertitre b{font-family:"Yuji Syuku","Fil Titre",serif;color:#d4574a;text-shadow:0 0 30px #b0372b88,3px 4px 0 #0008}
+.intertitre span{background:var(--cuir);box-shadow:inset 0 0 0 1px #5a432e;transform:rotate(-1deg)}
+
+/* étapes : onglets de papier irréguliers */
+.etapes li{background:linear-gradient(180deg,#a8936d,#937e5b),var(--fibre);background-blend-mode:multiply;color:#47372a;border:0;outline:0;font:800 19px/1.2 var(--titre);
+  clip-path:polygon(4% 3%,40% 0,96% 4%,100% 50%,95% 97%,55% 100%,3% 96%,0 48%);filter:drop-shadow(0 3px 2px #0009);transform:rotate(var(--r,-1deg))}
+.etapes li:nth-child(even){--r:1.2deg}
+.etapes li.faite{background:var(--cuir);color:var(--laiton)}
+.etapes li.active{background:linear-gradient(170deg,#c0453a,#8d2418);color:#fff3e3}
+
+/* ---------- carnet : fiches de parchemin ---------- */
+.carnet h1,.copie h1,.dossier h1{color:var(--encre)}
+.consigne{font-weight:500}
+.compte{color:var(--encre-douce);font-weight:700}
+.fiche,details,.bulle{background:var(--papierfond);border:0;border-left:6px solid var(--rouge);border-radius:0;box-shadow:0 10px 18px -8px #000c,inset 0 0 24px #4f3b2244;position:relative}
+.fiche{transform:rotate(-.5deg)}
+.fiche::before{content:"";position:absolute;top:-9px;right:24px;width:70px;height:20px;background:#e8dcc09c;transform:rotate(5deg);box-shadow:0 1px 2px #0004}
+.fiche h2{color:var(--encre)}
+.fiche dt{font:800 11px var(--texte);letter-spacing:.14em;text-transform:uppercase;color:#fff3e3;background:#8d2418;display:inline-block;padding:3px 8px 2px;margin-top:12px;transform:rotate(-.6deg)}
+.fiche dd{margin-top:4px}
+.fiche .note,.mot{font:700 20px/1.25 var(--manuscrit);color:#6d1a13}
+summary{font:800 17px var(--titre)}summary:hover{background:#8d241814}
+details{border-left-color:#2c2018}
+
+/* boutons */
+.principal{background:linear-gradient(180deg,#c24536,#962b20);border-radius:0;box-shadow:0 3px 0 #5d150f,0 8px 14px #0005;clip-path:polygon(0 4%,100% 0,99% 96%,1% 100%)}
+.principal:hover{background:linear-gradient(180deg,#d04c3c,#a33024);box-shadow:0 5px 0 #5d150f,0 12px 18px #0005}
+.principal:active{box-shadow:0 0 0 #5d150f}
+.principal:disabled{background:#6e5a3e}
+.secondaire{border-color:var(--encre-douce);border-radius:0;font-weight:600}
+.secondaire:hover{background:#00000014}
+
+/* ---------- accueil et formulaire ---------- */
+.labo{box-shadow:inset 0 0 0 1px #000,0 10px 20px -8px #000c}
+.accueil .sujet{color:#8d2418;font-weight:700}
+.champ{font-weight:700}
+.champ input{border-bottom-color:var(--encre);font:700 22px var(--manuscrit);color:#8d2418}
+
+/* ---------- établi et logements ---------- */
+.etabli{border-color:#2c2018}
+.outil.choisi{background:#8d2418;box-shadow:0 0 0 2px var(--laiton)}
+.logement{background:#00000010;border:2px dashed #6e5a3e;border-radius:0}
+.logement strong{color:#8d2418}
+.logement:not(.plein):hover,.survol{background:#b0372b22!important;border-color:var(--rouge)!important}
+.logement.plein{background:var(--washi-clair);border:2px solid #2c2018}
+@keyframes valider{40%{transform:scale(1.04);box-shadow:0 0 0 6px #b0372b40}}
+
+/* ---------- zones et grenouille : surbrillances dorées ---------- */
+.zone{fill:#d9a85a}
+.zone .trait{stroke:#d9a85a}
+.volet-actif:hover .v-face{stroke:#d9a85a}
+.interactif .organe:hover,.interactif .organe:focus-visible,.organe.survol{filter:brightness(1.18) drop-shadow(0 0 5px #fff3e3) drop-shadow(0 0 8px #d9a85a)}
+.annotation rect{fill:#e0cfa8;stroke:#6e5a3e}
+.annotation text{font:700 26px var(--manuscrit)}
+.trousse .outil{background:var(--cuir);box-shadow:inset 0 0 0 1px #5a432e;border-radius:0}
+.trousse .outil:hover{background:linear-gradient(170deg,#3a2a1e,#271c14)}
+.trousse .outil.choisi{background:linear-gradient(170deg,#c0453a,#8d2418)}
+
+/* ---------- étiquettes et questions ---------- */
+.etiquette{background:var(--papierfond);border:0;border-left:7px solid #2c2018;border-radius:0;font:800 17px var(--titre);color:var(--encre);box-shadow:0 4px 8px -2px #000a;clip-path:polygon(0 4%,30% 0,70% 5%,100% 0,99% 50%,100% 100%,60% 95%,20% 100%,1% 96%);transform:rotate(var(--r,-.8deg))}
+.etiquette:nth-child(even){--r:.8deg}
+.etiquette:hover{transform:translateY(-3px) rotate(0)}
+.etiquette.choisi{background:var(--cuir);color:var(--laiton)}
+.reponse{background:var(--papierfond);border:0;border-left:5px solid #6e5a3e;border-radius:0;box-shadow:0 6px 10px -6px #000b;font-weight:500}
+.reponse:not(:disabled):hover{border-left-color:var(--rouge)}
+.reponse.juste{background:#cfdcb8;border-left-color:var(--vert)}
+.reponse.fausse{background:#e9c3b6;border-left-color:var(--rouge)}
+.case{border-radius:0;border-color:#6e5a3e;background:#00000010}
+.case.remplie{border:2px solid #2c2018;background:var(--washi-clair)}
+
+/* ---------- dossier final ---------- */
+.verdict b{font-family:"Yuji Syuku","Fil Titre",serif;color:var(--rouge);text-shadow:2px 3px 0 #0002}
+.verdict strong{font-weight:800}
+.releve{border:0;background:var(--cuir);color:#f1e6d2;box-shadow:inset 0 0 0 1px #5a432e,0 6px 12px -6px #000b;transform:rotate(-.3deg)}
+.releve div+div{border-left-color:#5a432e}
+.releve dt{font:700 10.5px var(--texte);letter-spacing:.14em;text-transform:uppercase;color:var(--laiton)}
+.releve dd{font-weight:800;color:#fff3e3}
+.jauge{background:#6e5a3e40}
+.jauge i{background:repeating-linear-gradient(90deg,#b0372b 0 10px,#8d2418 10px 12px)}
+
+/* ---------- professeur ---------- */
+.bulle{border-left-color:#2c2018}
+.bulle::before{border-right-color:#d8c7a0}
+.prof-nom{font:800 14px var(--titre);letter-spacing:.14em;text-transform:uppercase;color:#8d2418}
+#profTexte{font-weight:500}
+
+/* ---------- fenêtre de confirmation : cuir ---------- */
+dialog{background:radial-gradient(ellipse at 30% 10%,#2e2118,#1a120d 70%),var(--noise);background-blend-mode:overlay;color:#efe3cf;border-top:0;box-shadow:inset 0 0 0 1px #4a3626,inset 0 0 40px #0008,0 30px 80px -20px #000}
+dialog::before{content:"";position:absolute;inset:7px;border:1px dashed #8a6a4655;pointer-events:none}
+dialog::backdrop{background:#070504c0}
+dialog .actions button:first-child{border-color:#6e5a3e;border-radius:0;color:#efe3cf}
+
+@media (max-width:900px){.prof{background:radial-gradient(ellipse at 30% 0,#3a2a1e,#1e150f 70%);box-shadow:0 -10px 24px -10px #000c}}
+@media print{body{background:#fff}}
+/* illustrations : teinte réchauffée pour s'accorder au parchemin */
+.vue > svg,.etabli,.images svg,.sujet-final > svg{filter:sepia(.32) saturate(.9) contrast(1.03)}
